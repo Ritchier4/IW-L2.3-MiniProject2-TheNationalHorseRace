@@ -43,7 +43,9 @@ button {
 } #pink-button:hover {
   background-color: pink;
 } #brown-button:hover {
-  background-color: #91807e;
+  background-color: #f0c491;
+} #purple-button:hover {
+  background-color: rgb(223, 189, 255);
 }
 
 #blue-horse {
@@ -51,9 +53,15 @@ button {
 }
 #pink-horse {
   grid-column: 1;
+  transform: scaleX(-1);
 }
 #brown-horse {
   grid-column: 1;
+  transform: scaleX(-1);
+}
+#purple-horse {
+  grid-column: 1;
+  transform: scaleX(-1);
 }
 
 #winner {
@@ -62,4 +70,9 @@ button {
   margin-top: 100px;
   padding: 10px;
   border-radius: 15px;
+}
+
+.winnerText {
+  font-size: 30px;
+  font-weight: bold;
 }
