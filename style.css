@@ -65,7 +65,7 @@ button {
 }
 
 #winner {
-  background-color: gold;
+  background-color: rgb(255, 255, 255);
   font-size: 100px;
   margin-top: 100px;
   padding: 10px;
@@ -75,4 +75,17 @@ button {
 .winnerText {
   font-size: 30px;
   font-weight: bold;
+
+  color: rgb(0, 0, 0);
+  background-color: gold;
+}
+
+#steps {
+  Display: flex;
+  text-align: center;
+  width: 80%;
+
+  border-style: solid;
+  border-width: 2px;
+  margin: 10px;
 }

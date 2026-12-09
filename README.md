@@ -52,6 +52,8 @@ Your task is to finish the website so that the pink and brown horse also work th
           checkWinner(blue_position, "Blue");
       };
 ```
+DONE
+
 8)   Make it accessible: When you turn on the screen reader, what do you notice that could be improved?
 
       - Notice that neither the buttons nor the horses have a descriptive enough alt text. The screen reader just announces "Run! Button" for the button and "Blue Horse", for example, for the horses.
@@ -78,6 +80,8 @@ Check out this [resource on aria-live](https://developer.mozilla.org/en-US/docs/
 
 - Once the game is over, notice that the other buttons still work. In fact, if the blue horse wins, you can get another horse to the finish line overwriting who the winner is. Use `blueButton.disabled = true;` to disable all three of the buttons once a winner is declared. You'll want to put the statements in the `if` statement of your `checkWinner` function. Use [the documentation for disabling buttons](https://www.w3schools.com/jsref/prop_pushbutton_disabled.asp) for more information.
 
+✅
+
 - Using everything you've learned up until now, add a restart button to the page that starts the game over. Use a basic `<button>` element tag and give it the label "Restart Game". Disable it while the game is in progress, and reenable it once the game is over and there's a winner. The restart button should do 3 things:
 
     - set the horses position to 1, back to the starting position,
@@ -86,17 +90,24 @@ Check out this [resource on aria-live](https://developer.mozilla.org/en-US/docs/
 
     - clear the `innerHTML` of the `div` with `id="winner"`
 
+✅
+
 ### Medium
 
 - Change the restart button so that it appears and disappears instead of being enabled and disabled. Be sure your button has an `ID` so you can use `querySelector` to access it. Then, change the display to `"none"` to hide it or `"block"` to show it. Use this [resource for some help](https://www.w3schools.com/jsref/prop_style_display.asp).
   ```
   myButton.style.display = "none";
   ```
+
+✅
+
 - Add another button between the title and the horses named "Steps". Then, immediately after, add a `div id="steps"` that will hold the output of that button. The "Steps" button when clicked should output a random number either 0, 1, or 2 in the innerHTML of the `div`. Use the following code to generate the random number. Here is a [resource if you'd like to learn more](https://www.w3schools.com/js/js_random.asp).
   ```
   let randomNumber = Math.floor(Math.random() * 3);
   ```
   Once the button generates random numbers, use it to tell you how far to move each horse. *For example, starting with the blue horse, let's say you click the "Steps" button, and it outputs 1. That means we will click the "Run!" button for the blue horse 1 time. Then, click the "Steps" button again for the pink horse; let's say it says 0. Then, we skip over the pink horse's "Run! button", and so on until a horse wins.*
+
+✅
 
 ### Spicy
 
