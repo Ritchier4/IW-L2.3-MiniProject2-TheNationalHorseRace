@@ -48,6 +48,16 @@ button {
   background-color: rgb(223, 189, 255);
 }
 
+#blue-button:active {
+  background-color: rgb(132, 184, 201);
+} #pink-button:active {
+  background-color: rgb(228, 142, 157);
+} #brown-button:active {
+  background-color: #b89469;
+} #purple-button:active {
+  background-color: rgb(170, 126, 212);
+}
+
 #blue-horse {
   grid-column: 1;
 }
@@ -97,4 +107,12 @@ button {
 
   padding: 5px;
   margin: 10px;
+}
+
+#randomAdvanceButton:hover {
+  background-color: rgb(205, 205, 205);
+}
+
+#randomAdvanceButton:Active {
+  background-color: rgb(136, 136, 136);
 }
