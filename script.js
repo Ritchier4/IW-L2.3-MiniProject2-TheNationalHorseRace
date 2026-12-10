@@ -2,7 +2,12 @@ console.log("Script Running");
 
 const changePosition = (horse, position) => (position <= 5 ? horse.style.setProperty('grid-column', position) : null);
 
-// Query Selectors Here
+// Query Selectors
+
+let win = document.getElementById("winner");
+let restart = document.getElementById("restartButton");
+let steps = document.getElementById("steps");
+let randomAdvance = document.getElementById("randomAdvanceButton");
 
 let horses = {
   "blue" : {
@@ -31,91 +36,89 @@ let horses = {
   } ,
 }
 
-Object.values(horses).forEach((horseName) => {
-  console.log(horseName.color);
-}
+const horseList = Object.values(horses);
+const randomHorse = horseList[Math.floor(Math.random() * horseList.length)]
 
-) 
-
-// const fruits = ["apple", "banana", "cherry"];
-
-// fruits.forEach((fruit) => {
-//   console.log(fruit);
-// });
-// Output: apple, banana, cherry
-
-let win = document.getElementById("winner");
-let restart = document.getElementById("restartButton");
-let steps = document.getElementById("steps");
+console.log(horseList);
 
 restart.style.display = "none";
 
-Object.values(horses).forEach((horseName) => {
-  if(horseName.position == 4) {
-    horseName.position += Math.abs(randomSteps(0) - 1);
-  }
-  else {
-    horseName.position += randomSteps(0);
-  }
-  changePosition(horseName.horse, horseName.position);
-  checkWinner(horseName.position, horseName.color);
-  })
+// Object.values(horses).forEach((horseName) => {
+//   if(horseName.position == 4) {
+//     horseName.position += Math.abs(randomSteps(0) - 1);
+//   }
+//   else {
+//     horseName.position += randomSteps(0);
+//   }
+//   changePosition(horseName.horse, horseName.position);
+//   checkWinner(horseName.position, horseName.color);
+//   })
 
 // OnClick Functions Here
+
 // const advanceBlue = (e) => {
 //   if (horses.blue.position == 4) {
-//     horses.blue.position += Math.abs(randomSteps(0) - 1);
-//     changePosition(horses.blue.horse, horses.blue.position);
-//     checkWinner(horses.blue.position, horses.blue.color);
+//     horses.blue.position += randomSteps2(0);
 //   }
 //   else {
 //     horses.blue.position += randomSteps(0);
-//     changePosition(horses.blue.horse, horses.blue.position);
-//     checkWinner(horses.blue.position, horses.blue.color);
 //   }
+//   changePosition(horses.blue.horse, horses.blue.position);
+//   checkWinner(horses.blue.position, horses.blue.color);
 // };
 // const advancePink = (e) => {
 //   if (horses.pink.position == 4) {
-//     horses.pink.position += Math.abs(randomSteps(0) - 1);;
-//     changePosition(horses.pink.horse, horses.pink.position);
-//     checkWinner(horses.pink.position, horses.pink.color);
+//     horses.pink.position += randomSteps2(0);
 //   }
 //   else {
 //     horses.pink.position += randomSteps(0);
-//     changePosition(horses.pink.horse, horses.pink.position);
-//     checkWinner(horses.pink.position, horses.pink.color);
 //   }
+//   changePosition(horses.pink.horse, horses.pink.position);
+//   checkWinner(horses.pink.position, horses.pink.color);
 // };
 // const advanceBrown = (e) => {
 //   if (horses.brown.position == 4) {
-//     horses.brown.position += Math.abs(randomSteps(0) - 1);;
-//     changePosition(horses.brown.horse, horses.brown.position);
-//     checkWinner(horses.brown.position, horses.brown.color);
+//     horses.brown.position += randomSteps2(0);
 //   }
 //   else {
 //     horses.brown.position += randomSteps(0);
-//     changePosition(horses.brown.horse, horses.brown.position);
-//     checkWinner(horses.brown.position, horses.brown.color);
 //   }
+//   changePosition(horses.brown.horse, horses.brown.position);
+//   checkWinner(horses.brown.position, horses.brown.color);
 // };
 // const advancePurple = (e) => {
 //   if (horses.purple.position == 4) {
-//     horses.purple.position += Math.abs(randomSteps(0) - 1);
-//     changePosition(horses.purple.horse, horses.purple.position);
-//     checkWinner(horses.purple.position, horses.purple.color);
+//     horses.purple.position += randomSteps2(0);
 //   }
 //   else {
 //     horses.purple.position += randomSteps(0);
-//     changePosition(horses.purple.horse, horses.purple.position);
-//     checkWinner(horses.purple.position, horses.purple.color);
 //   }
+//       changePosition(horses.purple.horse, horses.purple.position);
+//     checkWinner(horses.purple.position, horses.purple.color);
 // };
 
-console.log(horses.pink.position)
+const advanceHorse = (horseColor) => {
+  if (horseColor.position == 4) {
+    horseColor.position += randomSteps2(0);
+  }
+  else {
+    horseColor.position += randomSteps(0);
+  }
+  changePosition(horseColor.horse, horseColor.position);
+  checkWinner(horseColor.position, horseColor.color);
+}
 
-// const advance = (e) => {
-//   for (let i=0; i <5; i++)
-// };
+const randomAdvanceHorse = (randomHorse) => {
+  if (randomHorse.position == 4) {
+    randomHorse.position += randomSteps2(0);
+  }
+  else {
+    randomHorse.position += randomSteps(0);
+  }
+  changePosition(randomHorse.horse, randomHorse.position);
+  checkWinner(randomHorse.position, randomHorse.color);
+}
+
 
 // Check for a winner
 const checkWinner = (position, color) => {
@@ -153,14 +156,6 @@ const checkWinner = (position, color) => {
   }
 };
 
-const randomSteps = (number) => {
-
-  let randomNumber = Math.floor(Math.random() * 3) + number;
-  steps.innerHTML = `<p>The horse moved ${randomNumber} steps!</p>`;
-  return randomNumber;
-
-}
-
 const restartGame = (e) => {
   horses.blue.position = 1
   changePosition(horses.blue.horse, horses.blue.position);
@@ -180,7 +175,20 @@ const restartGame = (e) => {
   horses.purple.button.disabled = false;
 
   win.innerHTML = ``;
+  steps.innerHTML = `Click the "STEP" button to move a random horse or click the "run" button to move a specific horse!`
   restart.style.display = "none";
+}
+
+const randomSteps = (number) => {
+  let randomNumber = Math.floor(Math.random() * 3) + number;
+  steps.innerHTML = `<p>The horse moved ${randomNumber} steps!</p>`;
+  return randomNumber;
+}
+
+const randomSteps2 = (number) => {
+  let randomNumber = Math.floor(Math.random() * 2) + number;
+  steps.innerHTML = `<p>The horse moved ${randomNumber} steps!</p>`;
+  return randomNumber;
 }
 
 // Event Listeners Here
@@ -192,8 +200,15 @@ const restartGame = (e) => {
 
 // horses.purple.button.addEventListener("click", advancePurple);
 
-Object.values(horses).forEach((horseName) => {
-  horseName.button.addEventListener("click", )
-}
+Object.values(horses).forEach((horseColor) => {
+  horseColor.button.addEventListener("click", () => advanceHorse(horseColor));
+})
+
+
+// keeping const horseList and const randomHorse inside the randomAdvance event listener ensures that each time the Advance! button is clicked, a new horse is randomly assigned each time.
+randomAdvance.addEventListener("click", () => {
+  const horseList = Object.values(horses);
+  const randomHorse = horseList[Math.floor(Math.random() * horseList.length)];
+  randomAdvanceHorse(randomHorse)});
 
 restart.addEventListener("click", restartGame);

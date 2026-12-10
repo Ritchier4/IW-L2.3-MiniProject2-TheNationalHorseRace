@@ -25,16 +25,26 @@ Your task is to finish the website so that the pink and brown horse also work th
 
 1)   If you haven't already, check out the website and notice that when you click the "Run!" button next to the blue horse, the blue horse moves forward a bit. First thing we're going to work on is getting the other horses to do the same. This will be done in 3 parts: 1st, you'll need `querySelectors` to listen to the button and move the horse image, 2nd, you'll need to create `addEventListeners` for each button, and 3rd, you'll need to create a function that advances the horse once the button is clicked.
 
+✅
+
 2)   First, go to the `script.js` and notice that there are 2 `querySelectors`: one for the `blueButton`, and one for the `blueHorse`. We need the first to listen to when the "Run!" button is clicked, and we need the second to move the image of the horse. Do the same for the pink horse and the brown horse. If you're stuck look below for the code for the pink horse:
   ```
     const pinkButton = document.querySelector("#pink-button");
     const pinkHorse = document.querySelector("#pink-horse");
   ```
+✅
+
 3)   Second, scroll to the bottom, and notice that there is an `addEventListener` for the `blueButton` that calls a function "advanceBlue". Create 2 more `addEventListeners`, one for the `pinkButton` and one for the `brownButton`. When these buttons are clicked, they should call a function called "advancePink" and "advanceBrown" respectively. Use the blue button's event listener for reference.
+
+✅
 
 4)   Third, find the section on the page where the OnClick functions are declared. Notice that the `advanceBlue()` arrow function is already made, and the `advancePink()` function is set up, but not completed. Complete the advancePink function so that it increments the `pink_position` variable by 1, then it should adjust the image of the horse using the function `changePosition` that takes in 2 variables as parameters: the `querySelector` for the horse, and the new position. Use the `advanceBlue` function for reference.
 
+✅
+
 5)   Great! Now head over to the website and check that all 3 of your buttons are working.
+
+✅
 
 6)   Now, when a horse gets to the end of the race, you'll have to announce that that horse is the winner. Edit the `checkWinner()` function so that it writes a winner to the screen based on the position of the horse:
 
@@ -44,6 +54,8 @@ Your task is to finish the website so that the pink and brown horse also work th
 
 - NOTE: use `console.log()` where needed to check that your code is doing what it should.
 
+✅
+
 7) After the function is set up, you'll need to call it in each of the advanceColor() functions. For example, here's what the advanceBlue() function should look like:
 ```
       const advanceBlue = (e) => {
@@ -52,7 +64,7 @@ Your task is to finish the website so that the pink and brown horse also work th
           checkWinner(blue_position, "Blue");
       };
 ```
-DONE
+✅
 
 8)   Make it accessible: When you turn on the screen reader, what do you notice that could be improved?
 
@@ -136,6 +148,8 @@ Check out this [resource on aria-live](https://developer.mozilla.org/en-US/docs/
     ```
     When you've done this for all 3 colors, test that it is working by printing the pink position with `console.log(horses["pink"].position)`.
 
+    ✅
+
     - Next, in the `advance()` functions, they should each have a parameter `e` which points to all the attributes associated with the button that calls it. Print `e.target` and notice that the entire element is printed. Then, print `e.target.value` to the console in one of the functions to see what value is given. The blue button should print "blue", the pink button "pink", and so on. You'll use these values to help access the right information from the object you created.
     ```
         const advanceBlue = (e) => {
@@ -152,11 +166,14 @@ Check out this [resource on aria-live](https://developer.mozilla.org/en-US/docs/
             // etc...
         }
     ```
+    Used diff method but is interested in seeing how I can use e.target.value instead!
+    ✅
     - Finally, change the `addEventListeners` at the bottom of the code to run the advance() function, and test that everything still works.
     ```
       horses["blue"].button.addEventListener("click", advance);
       //etc...
     ```
+    ✅
     - **NOTE:** if you implemented a restart button, and included disables everywhere, you'll need to change those as well
     ```
       horses["blue"].button.disabled = false;

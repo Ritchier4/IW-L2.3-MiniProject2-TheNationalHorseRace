@@ -89,3 +89,12 @@ button {
   border-width: 2px;
   margin: 10px;
 }
+
+#randomAdvanceButton {
+  text-align: center;
+  width: 120px;
+  font-size: 20px;
+
+  padding: 5px;
+  margin: 10px;
+}
